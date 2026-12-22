@@ -33,10 +33,16 @@ if(MINGW)
     target_link_libraries(codegen_cartpole LINK_PUBLIC "stdc++fs")
 endif(MINGW)
 
+add_executable(codegen_self_balancer codegen_self_balancer.cpp)
+target_link_libraries(codegen_self_balancer LINK_PUBLIC tinympcstatic)
+if(MINGW)
+    target_link_libraries(codegen_self_balancer LINK_PUBLIC "stdc++fs")
+endif(MINGW)
+
 # Build the generated sources against the same library and headers as the examples.
 # Running a generator requires a native build. Only run it on explicit request.
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND NOT CMAKE_CROSSCOMPILING)
-    foreach(model IN ITEMS cartpole random)
+    foreach(model IN ITEMS cartpole random self_balancer)
         set(generated "${PROJECT_BINARY_DIR}/tinympc_generated_code_${model}_example")
         set(sources "${generated}/src/tiny_data.cpp" "${generated}/src/tiny_main.cpp")
         add_custom_command(
